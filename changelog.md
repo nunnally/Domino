@@ -2,6 +2,7 @@
 
 ## 2026-12-01
 
+- Unificados os quadros de confrontos no perfil e aplicada a cor vermelha ao destaque de derrotas, também no celular.
 - Validação do PIN do arquivo do tribunal feita na interface, antes da consulta ao log.
 - Adicionada ao perfil de cada jogador uma área de confrontos, com adversários contra quem mais venceu e mais perdeu; corrigida a contagem de derrotas nas parcerias.
 - Criado arquivo do tribunal no STD com acesso por PIN e registro de novos cadastros de partidas e jogadores, incluindo sistema e navegador quando informados. Registros anteriores à ativação não são recuperados.
