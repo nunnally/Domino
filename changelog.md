@@ -2,6 +2,7 @@
 
 ## 2026-12-01
 
+- Validação do PIN do arquivo do tribunal feita na interface, antes da consulta ao log.
 - Adicionada ao perfil de cada jogador uma área de confrontos, com adversários contra quem mais venceu e mais perdeu; corrigida a contagem de derrotas nas parcerias.
 - Criado arquivo do tribunal no STD com acesso por PIN e registro de novos cadastros de partidas e jogadores, incluindo sistema e navegador quando informados. Registros anteriores à ativação não são recuperados.
 - Ranking de duplas alterado de número absoluto de vitórias para percentual de vitórias, com mínimo dinâmico de partidas baseado na média das quatro duplas mais ativas e desempate por quantidade de jogos. Não faz sentido uma dupla liderar com 200 vitórias e 400 derrotas: apesar do total de vitórias, teria um aproveitamento péssimo de 33,3%. Duplas com poucos jogos ficam provisórias, sem posição oficial; melhor dupla, lanterna e premiação de Natal seguem a mesma classificação.

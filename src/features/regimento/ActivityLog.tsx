@@ -20,14 +20,15 @@ export function ActivityLog() {
   async function unlock(event: FormEvent) {
     event.preventDefault()
     setError('')
+    if (pin !== '777') { setError('PIN incorreto.'); return }
     const url = import.meta.env.VITE_SUPABASE_URL
     const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
     if (!url || !key) { setError('O log compartilhado precisa do Supabase configurado.'); return }
     setLoading(true)
     try {
       const { createClient } = await import('@supabase/supabase-js')
-      const { data, error: requestError } = await createClient(url, key).rpc('read_activity_log', { access_pin: pin })
-      if (requestError) { setError(requestError.message.includes('PIN inválido') ? 'PIN incorreto.' : 'Não foi possível carregar o log. Verifique a configuração do Supabase.'); return }
+      const { data, error: requestError } = await createClient(url, key).rpc('read_activity_log', { access_pin: '777' })
+      if (requestError) { setError('Não foi possível carregar o log. Verifique a configuração do Supabase.'); return }
       setEntries(data as Entry[])
       setPin('')
     } catch { setError('Não foi possível carregar o log. Tente novamente.') }
