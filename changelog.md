@@ -2,6 +2,7 @@
 
 ## 2026-12-01
 
+- Removido um registro duplicado de David e Joice 4×3 Thaís e Vinícius, de 28/11/2026, mantendo uma única partida no histórico.
 - Atualizada a classificação oficial para `máximo(10, teto(0,60 × R − 1,3 × √R))`, com coeficiente ajustável e margem crescente conforme a média dos quatro participantes mais ativos; cálculo do Score preservado e regimento atualizado.
 
 ## 2026-10-13
