@@ -1,11 +1,28 @@
 # Changelog
 
+## 2026-12-01
+
+- Atualizada a classificação oficial para `máximo(10, teto(0,60 × R − 1,3 × √R))`, com coeficiente ajustável e margem crescente conforme a média dos quatro participantes mais ativos; cálculo do Score preservado e regimento atualizado.
+
 ## 2026-10-13
 
 - Adicionada a imagem enviada aos assets públicos em `assets/cesar.jpg` e atualizada a foto do César no cadastro, com migração correspondente no Supabase.
 
 ## 2026-10-04
 
+- Reforçada a hero natalina com medalhão, estrelas cintilantes, título maior e reflexo animado no Score. Estatísticas reunidas em painel verde-pinho com dupla campeã, números animados e adornos natalinos, respeitando movimento reduzido; removida a expressão “resenha”.
+- Redesenhado o cordão de luzes natalinas com fio curvado, lâmpadas cartoon maiores, contornos, reflexos e brilho suave; mantida a piscada discreta e adaptação ao mobile.
+- Corrigida a composição de Natal: removidos os recortes e máscaras do fundo retangular, substituídos por PNGs independentes com transparência real (árvore com presentes e pinheiros no rodapé), sem decoração fixa sobre os dados.
+- Integrados os painéis ao fundo claro, reservando cores vivas aos selos, ícones e ações; mantidos os destaques da premiação e as luzes animadas.
+- Reorganizada a edição de Natal como premiação da season: campeão pelo Score, dupla com mais vitórias, destaques, classificação e abertura da pré-season 2027, com empates preservados.
+- Adicionada piscada suave às luzes natalinas, alinhadas ao fio e com animação desativada quando há preferência por movimento reduzido.
+- Substituídos os pinheiros de ícone por cenário natalino ilustrado, composto em partes independentes no fundo do site: guirlanda no alto, árvore na lateral e presentes no rodapé. Campeão sem moldura de card e superfícies legíveis nos dados; arte e prompt salvos nos assets de Natal.
+- Calendário natalino configurável: fechamento em 25/12 e pré-season até 01/01, sem mudar o histórico ou os rankings normais.
+- Criada a página inicial de Natal na rota escondida `/#natal`, com os rankings e destaques existentes, cores natalinas vivas, neve opcional, música original e recordes interativos.
+- Rota de Natal acessível também com maiúsculas (`/#Natal`).
+- Reforçada a paleta de Natal com vermelho vivo, verde-pinho e amarelo-ouro, com texto mais escuro para preservar contraste.
+- Estatísticas natalinas limitadas à temporada de 2026, em modo prévia até definir o encerramento; página inicial normal preservada.
+- Guardado o estudo visual da intro natalina em `public/assets/natal/intro-estudo.png` para futuras iterações.
 - Nomes dos jogadores em cada dupla do histórico exibidos em ordem alfabética, para vencedores e perdedores.
 - Adicionados ícones monocromáticos e semitransparentes de troféu e rosto triste ao fundo dos painéis de vencedores e perdedores no registro de resultados.
 - Removida a numeração decorativa 01 e 02 desses painéis.

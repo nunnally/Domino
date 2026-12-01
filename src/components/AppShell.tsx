@@ -3,12 +3,13 @@ import type { ReactNode } from 'react'
 
 import { DominoTile } from './DominoTile'
 
-export type PageId = 'home' | 'rankings' | 'rivalries' | 'players' | 'history' | 'regimento' | 'new-game'
+export type PageId = 'home' | 'rankings' | 'rivalries' | 'players' | 'history' | 'regimento' | 'new-game' | 'natal'
 
 interface AppShellProps {
   activePage: PageId
   onNavigate: (page: PageId) => void
   children: ReactNode
+  theme?: 'christmas'
 }
 
 const navItems: Array<{ id: PageId; label: string; mobileLabel: string; icon: typeof Home }> = [
@@ -20,9 +21,9 @@ const navItems: Array<{ id: PageId; label: string; mobileLabel: string; icon: ty
   { id: 'regimento', label: 'Regimento', mobileLabel: 'STD', icon: Gavel },
 ]
 
-export function AppShell({ activePage, onNavigate, children }: AppShellProps) {
+export function AppShell({ activePage, onNavigate, children, theme }: AppShellProps) {
   return (
-    <div className="app-shell">
+    <div className={theme === 'christmas' ? 'app-shell app-shell-christmas' : 'app-shell'}>
       <header className="topbar">
         <button className="brand-lockup" type="button" onClick={() => onNavigate('home')} aria-label="Ir para o início">
           <span className="brand-copy"><strong>DOMINÓ</strong><em>ZAAAAP</em></span>

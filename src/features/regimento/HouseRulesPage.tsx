@@ -1,7 +1,7 @@
 import { Gavel, Scale, ScrollText, ShieldCheck } from 'lucide-react'
 
 import { DominoTile } from '../../components/DominoTile'
-import { RANKING_MINIMUM_GAMES } from '../../lib/stats'
+import { RANKING_ACTIVITY_OFFSET, RANKING_MINIMUM_GAMES } from '../../lib/stats'
 
 const ministersPhoto = `${import.meta.env.BASE_URL}assets/ministros-std.jpeg`
 
@@ -75,7 +75,7 @@ const rankingRules = [
   {
     number: '01',
     title: 'Classificação oficial',
-    text: `Em cada período, calcula-se a média de jogos dos quatro participantes mais ativos (ou dos disponíveis, se houver menos de quatro). O mínimo exigido é o maior valor entre ${RANKING_MINIMUM_GAMES} jogos e 60% dessa média, arredondado para cima. Antes desse mínimo, o resultado aparece como provisório, sem posição oficial.`,
+    text: `Em cada período, R é a média de jogos dos quatro participantes mais ativos (ou dos disponíveis, se houver menos de quatro). O mínimo exigido é o maior valor entre ${RANKING_MINIMUM_GAMES} jogos e (0,60 × R − ${RANKING_ACTIVITY_OFFSET.toLocaleString('pt-BR')} × √R), arredondado para cima. A margem cresce com a atividade da mesa, não com os dias do calendário. Antes desse mínimo, o resultado aparece como provisório, sem posição oficial.`,
   },
   {
     number: '02',

@@ -1,0 +1,11 @@
+# Elementos natalinos transparentes
+
+Gerados com Imagegen integrado e `transparent_background: true`. Referência de estilo: `season-backdrop.png`.
+
+## tree-presents.png
+
+Use case: background-extraction / illustration-story. Input image is a STYLE AND OBJECT reference, not a scene to keep. Produce ONE standalone PNG cutout on TRUE TRANSPARENT BACKGROUND: a COMPLETE decorated Christmas tree with a golden star on top, bold red ornaments, gold lights, snow on branches and a compact group of red, gold and green wrapped presents at its base, plus two white domino tiles with black pips. Recompose the entire tree centered and fully visible, including all branches, star and gifts, with generous transparent margins on every side. Use the reference's 1990s hand-painted cartoon aesthetic, vivid flat cel colors, dark outlines, simpler larger shapes rather than tiny busy detail. It will stand alone beside a league champion on a light snowy webpage. No garland above, no background forest, no rectangular snowy ground, no sky, no horizon, no text. Only a small naturally irregular patch of snow underneath the gifts is allowed. Everything else must have alpha transparency. No white backdrop, no painted checkerboard. No crop or hard rectangular edges.
+
+## snowy-pines.png
+
+Use case: illustration-story. Input image is a STYLE reference only. Produce ONE standalone extra-wide PNG cutout on TRUE TRANSPARENT BACKGROUND of a distant snowy pine grove for the very bottom of a webpage. A graceful asymmetric row of about 9 pine trees in different sizes, sparse, in cold blue-green and snowy white, drawn with the same bold cel outlines and limited hand-painted 1990s cartoon colors as the reference. Taller trees at either end, smaller trees toward the middle leaving breathable space. Trees connect by a SMALL irregular drift of snow underneath them, whose lower edge is naturally curved and softly tapers to transparency. Entire trees and full silhouette visible, transparent margins on all sides. No sky, no mountain panorama, no rectangular snowy ground, no horizon fill, no frame, no text, no gifts. The spaces between branches and above and below the grove MUST be truly transparent alpha, not white and not a checkerboard image. Wide landscape composition. This is a reusable decorative cutout, not a full scene.

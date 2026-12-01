@@ -19,6 +19,7 @@ const SCORE_SENA_WEIGHT = 0.05
 const SCORE_POINTS_PER_STANDARD_DEVIATION = 10
 const SCORE_VOLUME_BONUS = 0.25
 const RANKING_PARTICIPATION_RATIO = 0.6
+export const RANKING_ACTIVITY_OFFSET = 1.3
 
 // Piso de partidas antes da classificação oficial
 export const RANKING_MINIMUM_GAMES = 10
@@ -41,7 +42,11 @@ const referenceGames = (gameCounts: number[]) => {
 }
 
 const minimumGamesForRanking = (reference: number) =>
-  reference > 0 ? Math.max(RANKING_MINIMUM_GAMES, Math.ceil(RANKING_PARTICIPATION_RATIO * reference)) : 0
+  reference > 0
+    ? Math.max(RANKING_MINIMUM_GAMES, Math.ceil(
+      RANKING_PARTICIPATION_RATIO * reference - RANKING_ACTIVITY_OFFSET * Math.sqrt(reference),
+    ))
+    : 0
 
 const scoreWithVolume = (baseScore: number, games: number, reference: number) => {
   if (reference === 0 || baseScore <= 50) return baseScore

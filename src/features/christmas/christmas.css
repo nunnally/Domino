@@ -1,0 +1,270 @@
+@import url("https://fonts.googleapis.com/css2?family=Lilita+One&display=swap");
+
+.app-shell-christmas {
+  --paper: #f1f8ff;
+  --surface: #fffdf8;
+  --ink: #10291f;
+  --red: oklch(69% 0.21 25);
+  --yellow: oklch(88% 0.18 91);
+  --violet: #b4d5ef;
+  --green: oklch(47% 0.13 151);
+  --shadow-click: 3px 3px 0 var(--ink);
+  --shadow-card: 5px 5px 0 var(--ink);
+  color: var(--ink);
+  background: var(--paper);
+  position: relative;
+  isolation: isolate;
+}
+.app-shell-christmas .topbar { border-bottom: 2px solid var(--ink); }
+.app-shell-christmas .brand-copy em { color: #bd403b; }
+.app-shell-christmas .button { border-width: 2px; }
+.app-shell-christmas .mobile-nav { background: var(--paper); }
+.natal-page { position: relative; isolation: isolate; overflow: clip; }
+.natal-forest { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: min(1400px, 100%); height: 300px; object-fit: contain; object-position: center bottom; pointer-events: none; z-index: -1; }
+.natal-content { position: relative; padding-block: 32px 48px; }
+.natal-intro { margin-bottom: 24px; }
+.natal-garland {
+  position: relative;
+  height: 80px;
+  margin-bottom: 20px;
+}
+.natal-light-cord { position: absolute; inset: 0; width: 100%; height: 80px; overflow: visible; fill: none; }
+.natal-light-cord path { vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.natal-cord-outline { stroke: var(--ink); stroke-width: 4; }
+.natal-cord-color { stroke: #38764f; stroke-width: 1.5; }
+.natal-light {
+  --bulb-color: #ff665f;
+  position: absolute;
+  top: var(--light-top);
+  left: var(--light-left);
+  width: 23px;
+  padding-top: 8px;
+  transform: translateX(-50%) rotate(var(--light-tilt));
+  transform-origin: 50% 0;
+}
+.natal-light::before { content: ""; position: absolute; top: -2px; left: 50%; transform: translateX(-50%); width: 12px; height: 12px; border: 2px solid var(--ink); border-radius: 3px 3px 1px 1px; background: #38764f; z-index: 1; }
+.natal-light-1 { --bulb-color: #52c68b; }
+.natal-light-2 { --bulb-color: #ffd447; }
+.natal-light-glass { position: relative; display: block; height: 32px; border: 2px solid var(--ink); border-radius: 7px 7px 55% 55%; background: var(--bulb-color); box-shadow: inset -4px -3px 0 #10291f24, 0 0 12px 2px color-mix(in srgb, var(--bulb-color) 38%, transparent); animation: natalLight 4.8s ease-in-out var(--light-delay) infinite; }
+.natal-light-glass::after { content: ""; position: absolute; top: 7px; left: 4px; width: 4px; height: 10px; border-radius: 50%; background: #fff9e6; transform: rotate(12deg); }
+.natal-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.natal-season { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; }
+.natal-season small { padding: 5px 9px; border: 1px solid #91a89a; border-radius: 4px; font-size: 11px; font-weight: 500; }
+.natal-controls { display: flex; gap: 9px; flex-shrink: 0; }
+.natal-control {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 44px; padding: 9px 13px; border: 2px solid var(--ink); border-radius: 6px;
+  background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 700; cursor: pointer;
+  transition: background 150ms, transform 150ms;
+}
+.natal-control[aria-pressed="true"] { background: var(--yellow); }
+.natal-control:hover { background: var(--yellow); transform: translateY(-2px); }
+.natal-control:active { transform: translateY(0); }
+.natal-control:disabled { cursor: wait; opacity: 0.65; }
+.natal-music-error { color: #853b35; font-size: 13px; }
+.natal-page h1, .natal-page h2, .natal-page h3 { text-wrap: balance; }
+.natal-champion {
+  position: relative; min-height: 570px; padding: 32px 40px 40px;
+}
+.natal-hero-year { position: absolute; top: 6px; right: 0; font-family: "Lilita One", sans-serif; font-size: 135px; line-height: 1; color: #cee2ed; letter-spacing: -0.04em; transform: rotate(4deg); pointer-events: none; }
+.natal-champion-tree { position: absolute; right: -12px; bottom: 0; width: 33%; height: 490px; object-fit: contain; object-position: center bottom; pointer-events: none; }
+.natal-champion-content { position: relative; z-index: 1; width: 70%; }
+.natal-title-ribbon { display: inline-flex; align-items: center; gap: 9px; padding: 11px 17px; border: 2px solid var(--ink); background: var(--yellow); font-weight: 700; font-size: 15px; box-shadow: 4px 4px 0 var(--ink); transform: rotate(-2deg); }
+.natal-champion h1 { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; margin: 26px 0 68px; font-family: "Lilita One", sans-serif; font-size: 60px; font-weight: 400; line-height: 1.05; letter-spacing: -0.025em; }
+.natal-champion h1 span { color: #bf302e; }
+.natal-champion h1 > svg { width: 36px; height: 36px; fill: var(--yellow); stroke-width: 1.5; transform: rotate(12deg); }
+.natal-champion-player { display: flex; align-items: center; gap: 48px; margin-block: 24px; }
+.natal-champion-portrait { position: relative; flex: 0 0 auto; isolation: isolate; }
+.natal-champion-portrait::before { content: ""; position: absolute; inset: -32px; background: #ffe38c; clip-path: polygon(50% 0%, 59% 9%, 75% 7%, 79% 21%, 93% 25%, 91% 41%, 100% 50%, 91% 59%, 93% 75%, 79% 79%, 75% 93%, 59% 91%, 50% 100%, 41% 91%, 25% 93%, 21% 79%, 7% 75%, 9% 59%, 0% 50%, 9% 41%, 7% 25%, 21% 21%, 25% 7%, 41% 9%); z-index: -1; }
+.natal-champion-portrait .player-avatar { width: 228px; height: 228px; border: 5px solid var(--ink); outline: 7px solid var(--yellow); outline-offset: 4px; box-shadow: 5px 6px 0 var(--ink); }
+.natal-champion-crown { position: absolute; width: 72px; height: 60px; top: -70px; left: 50%; transform: translateX(-50%) rotate(-6deg); fill: var(--yellow); stroke: var(--ink); stroke-width: 2.3; }
+.natal-champion-sparkles > svg { position: absolute; width: 30px; height: 30px; fill: var(--yellow); stroke-width: 1.5; animation: natalSparkle 3.5s ease-in-out infinite; }
+.natal-champion-sparkles > svg:nth-child(1) { top: -27px; left: -29px; transform: rotate(-15deg); }
+.natal-champion-sparkles > svg:nth-child(2) { right: -25px; top: -38px; animation-delay: -1.2s; }
+.natal-champion-sparkles > svg:nth-child(3) { bottom: -25px; left: -22px; width: 22px; animation-delay: -2.3s; }
+.natal-winner-seal { position: absolute; display: flex; align-items: center; gap: 7px; bottom: -22px; left: 50%; transform: translateX(-50%) rotate(-4deg); padding: 9px 18px; border: 2px solid var(--ink); background: var(--red); box-shadow: 3px 3px 0 var(--ink); font-size: 15px; font-weight: 700; }
+.natal-champion-copy { min-width: 0; }
+.natal-champion-copy h2 { margin: 0; font-family: "Lilita One", sans-serif; font-size: 84px; line-height: 1.02; letter-spacing: -0.015em; font-weight: 400; overflow-wrap: anywhere; }
+.natal-champion-phrase { margin: 12px 0; font-size: 16px; font-weight: 600; }
+.natal-champion-score { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 12px; background: var(--yellow); border: 2px solid var(--ink); padding: 6px 16px; margin: 5px 0 12px; box-shadow: 4px 4px 0 var(--ink); }
+.natal-champion-score::after { content: ""; position: absolute; inset: -50% auto -50% -60%; width: 25%; background: #fff8; transform: rotate(24deg); animation: natalMedalShine 7s ease-in-out infinite; pointer-events: none; }
+.natal-champion-score > svg { width: 29px; height: 29px; }
+.natal-champion-score strong { font-size: 44px; line-height: 1.2; }
+.natal-champion-score span { font-size: 14px; font-weight: 700; }
+.natal-champion-record { margin: 8px 0; font-size: 15px; }
+.natal-champion-footnote { display: flex; align-items: center; gap: 8px; margin: 48px 0 0; font-size: 12px; max-width: 52ch; color: #385346; }
+.natal-champion-footnote > span { width: 7px; height: 7px; flex: 0 0 7px; background: #bf302e; border-radius: 50%; }
+.natal-season-recap { position: relative; margin-block: 32px 56px; padding: 32px 38px 38px; color: #fffdf8; background: #164c3c; border: 3px solid var(--ink); box-shadow: 7px 7px 0 var(--ink); }
+.natal-recap-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 24px; margin-bottom: 28px; border-bottom: 1px solid #ffffff45; }
+.natal-recap-heading h2 { margin: 0; font-family: "Lilita One", sans-serif; font-size: 36px; font-weight: 400; }
+.natal-recap-heading > svg { color: #ffd447; width: 32px; height: 32px; flex-shrink: 0; }
+.natal-recap-body { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 48px; }
+.natal-pair-winners { position: relative; overflow: hidden; padding: 0 24px 8px 0; }
+.natal-pair-winners > h3 { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 24px; padding: 8px 13px; border: 2px solid var(--ink); background: #ffd447; color: var(--ink); font-size: 16px; font-weight: 700; box-shadow: 3px 3px 0 var(--ink); transform: rotate(-2deg); }
+.natal-pair-watermark { position: absolute; right: -18px; bottom: -24px; height: 170px; width: 170px; opacity: 0.08; transform: rotate(-12deg); }
+.natal-pair-player { position: relative; display: flex; align-items: center; gap: 24px; margin-block: 12px 0; }
+.natal-pair-avatars { display: flex; flex-shrink: 0; }
+.natal-pair-avatars .player-avatar { width: 94px; height: 94px; border: 3px solid #ffd447; box-shadow: 4px 4px 0 var(--ink); }
+.natal-pair-avatars .player-avatar + .player-avatar { margin-left: -20px; }
+.natal-pair-player h4 { margin: 0 0 13px; font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 31px; line-height: 1.15; }
+.natal-pair-player p { margin: 0 0 10px; font-size: 15px; }
+.natal-pair-player p b { color: #ffd447; font-size: 22px; }
+.natal-pair-player small { font-size: 12px; color: #cee5d8; }
+.natal-season-numbers { position: relative; padding-left: 32px; border-left: 1px solid #ffffff45; }
+.natal-total-games { display: flex; align-items: center; gap: 18px; }
+.natal-total-games > strong { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 92px; line-height: 1; color: #ffd447; font-variant-numeric: tabular-nums; }
+.natal-total-games > span { font-size: 17px; line-height: 1.4; }
+.natal-number-details { display: flex; gap: 32px; margin-top: 24px; }
+.natal-number-details p { display: grid; grid-template-columns: 24px 1fr; align-items: center; gap: 2px 9px; margin: 0; }
+.natal-number-details p > svg, .natal-number-details .domino-tile { width: 22px; color: #ffd447; grid-column: 1; grid-row: 1; }
+.natal-number-details .domino-tile { height: 32px; transform: rotate(-9deg); }
+.natal-number-details strong { grid-column: 2; grid-row: 1; font-size: 30px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.natal-number-details p > span { grid-column: 2; color: #cee5d8; font-size: 13px; }
+.natal-recap-domino { position: absolute; right: -14px; bottom: -12px; transform: rotate(-12deg); width: 72px; opacity: 0.08; pointer-events: none; }
+.natal-recap-bow { position: absolute; right: 22px; top: -22px; width: 47px; height: 47px; display: grid; place-items: center; background: #ff665f; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); color: var(--ink); transform: rotate(9deg); }
+.natal-recap-bow > svg { width: 30px; height: 30px; }
+@keyframes natalSparkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+@keyframes natalMedalShine { 0%, 65% { translate: 0; } 90%, 100% { translate: 800% 0; } }
+.natal-section-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px; }
+.natal-section-heading h2 { display: flex; align-items: center; gap: 10px; margin: 0; font-family: "Lilita One", sans-serif; font-size: 30px; font-weight: 400; }
+.natal-awards .natal-section-heading, .natal-final-ranking .natal-section-heading { margin-bottom: 20px; }
+.natal-section-heading > svg { width: 32px; height: 32px; flex-shrink: 0; color: #a43333; }
+.natal-awards { margin-bottom: 48px; }
+.natal-award-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid #bbcfc3; }
+.natal-award { padding: 28px; min-width: 0; }
+.natal-award + .natal-award { border-left: 1px solid #bbcfc3; }
+.natal-award-icon { display: inline-flex; padding: 10px; border: 2px solid var(--ink); border-radius: 50%; background: var(--red); box-shadow: 2px 2px 0 var(--ink); }
+.natal-award-gold .natal-award-icon { background: var(--yellow); }
+.natal-award-green .natal-award-icon { background: #b7e4c6; }
+.natal-award h3 { margin: 18px 0; font-size: 17px; }
+.natal-award-winners { display: flex; flex-direction: column; gap: 12px; }
+.natal-award-person { display: flex; align-items: center; gap: 12px; }
+.natal-award-person strong { font-size: 20px; overflow-wrap: anywhere; }
+.natal-award-person .player-avatar { width: 45px; height: 45px; flex: 0 0 45px; border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+.natal-award > p { margin: 18px 0 0; font-size: 13px; }
+.natal-award > p b { font-size: 25px; }
+.natal-final-ranking { margin-bottom: 56px; }
+.natal-page .ranking-list { background: var(--surface); border: 2px solid var(--ink); border-radius: 8px; overflow: hidden; box-shadow: 3px 3px 0 var(--ink); }
+.natal-page .ranking-row.leader { background: #fff0bc; }
+.natal-page .ranking-row { border-bottom-color: #c5d3dc; }
+.natal-page .rank-stat.win { color: #35664f; }
+.natal-page .rank-stat.loss { color: #8c4642; }
+.natal-page .player-avatar { border-color: var(--ink); }
+.natal-empty { padding-block: 24px; font-size: 16px; line-height: 1.6; }
+.natal-preseason { position: relative; overflow: hidden; border: 2px solid var(--ink); border-radius: 12px; padding: 40px; background: var(--surface); box-shadow: 3px 3px 0 var(--ink); }
+.natal-preseason-copy { position: relative; max-width: 65%; }
+.natal-preseason-year { position: absolute; top: 50%; right: 12px; transform: translateY(-50%) rotate(-7deg); font-size: clamp(110px, 18vw, 220px); font-weight: 900; letter-spacing: -0.04em; opacity: 0.13; }
+.natal-preseason-date { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; }
+.natal-preseason h2 { font-family: "Lilita One", sans-serif; font-size: 42px; font-weight: 400; margin: 18px 0; }
+.natal-preseason h2 { color: #a93333; }
+.natal-preseason .natal-control { background: var(--yellow); }
+.natal-preseason .natal-control:hover { background: var(--red); }
+.natal-preseason-copy > p { font-size: 22px; line-height: 1.4; margin: 0 0 14px; }
+.natal-preseason-status { display: block; font-size: 13px; margin-bottom: 24px; }
+.natal-preseason-decoration { position: absolute; right: 70px; bottom: 35px; display: flex; align-items: center; gap: 20px; transform: rotate(9deg); }
+.natal-preseason-decoration > svg { width: 90px; height: 90px; fill: var(--yellow); stroke-width: 1.5; }
+.natal-preseason-decoration .domino-tile { width: 110px; }
+.natal-footer { display: flex; align-items: flex-start; justify-content: center; gap: 20px; min-height: 240px; margin-top: 32px; padding: 24px 16px; color: #526c78; text-align: center; }
+.natal-footer p { margin: 0; font-size: 13px; line-height: 1.7; }
+.natal-footer p span { display: block; margin-top: 6px; font-family: "Lilita One", sans-serif; font-size: 25px; color: var(--ink); }
+.natal-snow { position: fixed; inset: 0; z-index: 4; overflow: hidden; pointer-events: none; }
+.natal-snow span { position: absolute; left: var(--snow-left); top: -10px; width: var(--snow-size); height: var(--snow-size); border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgb(96 134 160 / 10%); opacity: 0.7; animation: natalSnow var(--snow-time) linear var(--snow-delay) infinite; }
+@keyframes natalSnow { to { transform: translate3d(28px, 105vh, 0); } }
+@keyframes natalLight { 0%, 100% { filter: brightness(1.08); } 45%, 65% { filter: brightness(0.85); box-shadow: inset -4px -3px 0 #10291f24, 0 0 4px color-mix(in srgb, var(--bulb-color) 15%, transparent); } }
+@media (max-width: 1000px) {
+  .natal-champion { padding: 28px; }
+  .natal-champion-content { width: 72%; }
+  .natal-champion-portrait .player-avatar { width: 160px; height: 160px; }
+  .natal-champion-player { gap: 24px; }
+  .natal-champion-copy h2 { font-size: 58px; }
+  .natal-pair-player { gap: 16px; }
+  .natal-pair-avatars .player-avatar { width: 65px; height: 65px; }
+  .natal-pair-player h4 { font-size: 25px; }
+  .natal-recap-body { gap: 24px; }
+  .natal-season-numbers { padding-left: 24px; }
+  .natal-number-details { gap: 20px; }
+  .natal-total-games > strong { font-size: 76px; }
+  .natal-preseason-decoration { right: 25px; }
+  .natal-preseason-decoration > svg { width: 65px; }
+  .natal-preseason-decoration .domino-tile { width: 75px; }
+}
+@media (max-width: 700px) {
+  .natal-garland { margin-bottom: 12px; }
+  .natal-light { width: 15px; padding-top: 6px; }
+  .natal-light::before { width: 9px; height: 9px; }
+  .natal-light-glass { height: 24px; border-width: 1.5px; }
+  .natal-light-glass::after { top: 5px; left: 3px; width: 3px; height: 7px; }
+  .natal-content { padding-block: 24px 96px; }
+  .natal-toolbar { align-items: flex-start; flex-direction: column; gap: 14px; }
+  .natal-controls { width: 100%; }
+  .natal-control { min-height: 44px; }
+  .natal-controls .natal-control { flex: 1; }
+  .natal-forest { height: 170px; }
+  .natal-champion { min-height: 0; padding: 20px 8px 100px; }
+  .natal-champion-tree { right: 0; bottom: 8px; width: 132px; height: 200px; }
+  .natal-champion-content { width: 100%; }
+  .natal-title-ribbon { font-size: 12px; padding: 9px 10px; }
+  .natal-hero-year { font-size: 95px; top: 2px; right: 4px; opacity: 0.6; }
+  .natal-champion h1 { font-size: 42px; margin-bottom: 55px; gap: 0 8px; }
+  .natal-champion h1 > svg { width: 24px; height: 24px; }
+  .natal-champion-player { gap: 24px; align-items: center; }
+  .natal-champion-portrait .player-avatar { width: 108px; height: 108px; border-width: 3px; outline-width: 4px; outline-offset: 3px; }
+  .natal-champion-portrait::before { inset: -18px; }
+  .natal-champion-sparkles > svg:nth-child(1) { width: 17px; height: 17px; left: -13px; top: -17px; }
+  .natal-champion-sparkles > svg:nth-child(2) { width: 20px; height: 20px; right: -13px; top: -20px; }
+  .natal-champion-sparkles > svg:nth-child(3) { width: 15px; height: 15px; bottom: -17px; left: -12px; }
+  .natal-champion-crown { width: 48px; height: 40px; top: -46px; }
+  .natal-winner-seal { padding: 3px 7px; font-size: 11px; gap: 2px; bottom: -10px; }
+  .natal-champion-copy h2 { font-size: 42px; }
+  .natal-champion-phrase { font-size: 12px; margin: 8px 0; }
+  .natal-champion-score { padding: 4px 10px; gap: 8px; margin-block: 6px; }
+  .natal-champion-score strong { font-size: 28px; }
+  .natal-champion-score span { font-size: 11px; }
+  .natal-champion-score > svg { width: 21px; height: 21px; }
+  .natal-champion-record { font-size: 11px; line-height: 1.7; }
+  .natal-champion-footnote { margin-top: 32px; font-size: 11px; max-width: calc(100% - 145px); }
+  .natal-season-recap { padding: 26px 20px; margin-block: 28px 40px; box-shadow: 4px 4px 0 var(--ink); }
+  .natal-recap-heading { padding-bottom: 20px; margin-bottom: 24px; }
+  .natal-recap-heading h2 { font-size: 28px; }
+  .natal-recap-heading > svg { width: 24px; height: 24px; }
+  .natal-recap-body { grid-template-columns: 1fr; gap: 28px; }
+  .natal-pair-winners { padding: 0 0 8px; }
+  .natal-pair-winners > h3 { font-size: 14px; margin-bottom: 16px; }
+  .natal-pair-avatars .player-avatar { width: 61px; height: 61px; }
+  .natal-pair-player h4 { font-size: 25px; }
+  .natal-pair-player p { font-size: 12px; }
+  .natal-pair-player p b { font-size: 19px; }
+  .natal-pair-player small { font-size: 11px; }
+  .natal-season-numbers { padding: 24px 0 0; border-left: 0; border-top: 1px solid #ffffff45; }
+  .natal-total-games > strong { font-size: 84px; }
+  .natal-number-details { gap: 40px; }
+  .natal-recap-bow { width: 38px; height: 38px; top: -18px; right: 18px; }
+  .natal-recap-bow > svg { width: 24px; height: 24px; }
+  .natal-awards { margin-bottom: 36px; }
+  .natal-section-heading h2 { font-size: 25px; }
+  .natal-award-list { grid-template-columns: 1fr; }
+  .natal-award { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 16px; padding: 22px 8px; }
+  .natal-award + .natal-award { border-left: 0; border-top: 1px solid #bbcfc3; }
+  .natal-award-icon { grid-column: 1; grid-row: 1 / 4; align-self: start; padding: 8px; }
+  .natal-award h3 { margin: 0 0 12px; grid-column: 2; font-size: 15px; }
+  .natal-award-winners { grid-column: 2; }
+  .natal-award-person .player-avatar { width: 35px; height: 35px; flex-basis: 35px; }
+  .natal-award-person strong { font-size: 18px; }
+  .natal-award > p { grid-column: 2; margin-top: 10px; }
+  .natal-award > p b { font-size: 21px; }
+  .natal-final-ranking { margin-bottom: 36px; }
+  .natal-final-ranking .natal-section-heading { align-items: flex-start; }
+  .natal-final-ranking .natal-control { flex-shrink: 0; }
+  .natal-preseason { padding: 28px 22px; }
+  .natal-preseason-copy { max-width: 100%; }
+  .natal-preseason h2 { font-size: 33px; }
+  .natal-preseason-copy > p { font-size: 20px; }
+  .natal-preseason-decoration { display: none; }
+  .natal-preseason-year { top: auto; bottom: -18px; right: -12px; transform: rotate(-7deg); font-size: 115px; }
+  .natal-footer { gap: 12px; padding-block: 36px 0; min-height: 160px; }
+  .natal-footer p { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .natal-snow { display: none; }
+  .natal-page *, .natal-page *::before, .natal-page *::after { animation: none !important; transition: none !important; }
+}

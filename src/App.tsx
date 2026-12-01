@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 
 import { AppShell, type PageId } from "./components/AppShell";
 
@@ -19,6 +19,8 @@ import { createRepository, type DominoRepository } from "./lib/repository";
 
 import type { Game, PeriodFilter, Player } from "./lib/types";
 
+const ChristmasPage = lazy(() => import("./features/christmas/ChristmasPage"));
+
 interface AppProps {
   repository?: DominoRepository;
 }
@@ -34,10 +36,11 @@ const pageIds: PageId[] = [
   "history",
   "new-game",
   "regimento",
+  "natal",
 ];
 
 const pageFromHash = (): PageId => {
-  const candidate = window.location.hash.replace(/^#\/?/, "").split("?")[0];
+  const candidate = window.location.hash.replace(/^#\/?/, "").split("?")[0].toLowerCase();
 
   if (candidate === "players/compare" || candidate.startsWith("players/")) {
     return "players";
@@ -231,7 +234,7 @@ const updatePlayer = async (
 };
 
   return (
-    <AppShell activePage={page} onNavigate={navigate}>
+    <AppShell activePage={page} onNavigate={navigate} theme={page === "natal" ? "christmas" : undefined}>
       {loading && (
         <div className="page-wrap loading-grid" aria-label="Carregando ranking">
           <span />
@@ -267,6 +270,12 @@ const updatePlayer = async (
           onShowRankings={() => navigate("rankings")}
           onNewGame={() => navigate("new-game")}
         />
+      )}
+
+      {!loading && !error && page === "natal" && (
+        <Suspense fallback={<div className="page-wrap loading-grid" aria-label="Carregando Natal"><span /><span /><span /></div>}>
+          <ChristmasPage players={players} games={games} onNewGame={() => navigate("new-game")} />
+        </Suspense>
       )}
 
       {!loading && !error && page === "new-game" && !unlocked && (

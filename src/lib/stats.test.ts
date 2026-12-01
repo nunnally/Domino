@@ -138,7 +138,7 @@ describe('estatísticas das sete partidas iniciais', () => {
     expect(stats.find(({ playerId }) => playerId === 'joice')?.isQualified).toBe(false)
   })
 
-  it('exige 60% da média dos quatro mais ativos e mantém os demais provisórios', () => {
+  it('desconta uma margem de atividade e mantém os demais provisórios', () => {
     const games = Array.from({ length: 63 }, (_, index) => ({
       ...seedGames[0],
       id: `volume-${index}`,
@@ -150,10 +150,21 @@ describe('estatísticas das sete partidas iniciais', () => {
     const stats = getIndividualStats(seedPlayers, games)
     const gustavo = stats.find(({ playerId }) => playerId === 'gustavo')!
 
-    expect(stats[0].minimumGames).toBe(36)
+    expect(stats[0].minimumGames).toBe(26)
     expect(stats.filter(({ isQualified }) => isQualified)).toHaveLength(4)
     expect(gustavo).toMatchObject({ games: 13, wins: 13, isQualified: false })
     expect(stats.indexOf(gustavo)).toBeGreaterThan(stats.findIndex(({ playerId }) => playerId === 'david'))
+  })
+
+  it.each([[156, 78], [200, 102], [300, 158]])('usa a margem por raiz quadrada para referência %i', (reference, minimum) => {
+    const games = Array.from({ length: reference }, (_, index) => ({
+      ...seedGames[0],
+      id: `offset-${index}`,
+      winnerIds: ['cesar', 'vinicius'] as [string, string],
+      loserIds: ['machilas', 'david'] as [string, string],
+    }))
+
+    expect(getIndividualStats(seedPlayers, games)[0].minimumGames).toBe(minimum)
   })
 
   it('amplia somente o desempenho positivo com o volume de jogos', () => {

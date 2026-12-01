@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { ArrowRight, Crown, Medal, Trophy } from "lucide-react";
 
 import { DominoTile } from "../../components/DominoTile";
@@ -24,6 +24,9 @@ interface DashboardProps {
   onPeriodChange: (period: PeriodFilter) => void;
   onShowRankings: () => void;
   onNewGame: () => void;
+  intro?: ReactNode;
+  rankingLimit?: number;
+  showRankingsLabel?: string;
 }
 
 const periodLabels: Record<PeriodFilter, string> = {
@@ -39,6 +42,9 @@ export function Dashboard({
   onPeriodChange,
   onShowRankings,
   onNewGame,
+  intro,
+  rankingLimit = 6,
+  showRankingsLabel = "Ver completo",
 }: DashboardProps) {
   const [phraseSelection, setPhraseSelection] = useState<{
     period: PeriodFilter;
@@ -87,7 +93,7 @@ export function Dashboard({
 
   return (
     <div className="page-wrap dashboard-page">
-      <section className="dashboard-intro">
+      {intro ?? <section className="dashboard-intro">
         <div>
           <p className="eyebrow">O placar oficial da mesa</p>
 
@@ -113,7 +119,7 @@ export function Dashboard({
             </button>
           ))}
         </div>
-      </section>
+      </section>}
 
       {!leader || !bestPair ? (
         <section
@@ -286,11 +292,11 @@ export function Dashboard({
                   type="button"
                   onClick={onShowRankings}
                 >
-                  Ver completo <ArrowRight size={18} />
+                  {showRankingsLabel} <ArrowRight size={18} />
                 </button>
               </div>
 
-              <RankingTable rows={individuals} limit={6} />
+              <RankingTable rows={individuals} limit={rankingLimit} />
             </section>
 
             <aside className="side-stack">
