@@ -38,7 +38,8 @@ describe('RankingsPage', () => {
 
     await user.click(screen.getByRole('tab', { name: /duplas/i }))
     expect(screen.getByText('Emanoel & Vinícius')).toBeInTheDocument()
-    expect(screen.getAllByText('Amostra pequena').length).toBeGreaterThan(0)
+    expect(screen.getAllByText(/Provisório · faltam \d+ jogos/).length).toBeGreaterThan(0)
+    expect(screen.queryByText('Lanterna das duplas')).not.toBeInTheDocument()
   })
 
   it('mostra os recordes históricos de sequências individuais e de duplas', async () => {

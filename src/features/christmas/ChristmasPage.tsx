@@ -35,7 +35,8 @@ export default function ChristmasPage({ players, games, onNewGame }: ChristmasPa
   const pairs = useMemo(() => getPairStats(players, seasonGames), [players, seasonGames]);
   const qualified = individuals.filter(({ isQualified }) => isQualified);
   const champions = qualified.filter(({ score }) => score === qualified[0]?.score);
-  const winningPairs = pairs.filter(({ wins, winRate, losses }) => wins === pairs[0]?.wins && winRate === pairs[0]?.winRate && losses === pairs[0]?.losses);
+  const qualifiedPairs = pairs.filter(pair => pair.isQualified);
+  const winningPairs = qualifiedPairs.filter(({ wins, games }) => wins === qualifiedPairs[0]?.wins && games === qualifiedPairs[0]?.games);
   const records = [
     { label: "Mão mais quente", icon: Flame, metric: "maxWinStreak" as const, unit: "vitórias seguidas", color: "red" },
     { label: "Rei da gabuada", icon: Gift, metric: "gabuadas" as const, unit: "gabuadas", color: "gold" },
@@ -137,8 +138,8 @@ export default function ChristmasPage({ players, games, onNewGame }: ChristmasPa
             <h3 id="natal-pair-heading"><Trophy size={25} />{winningPairs.length > 1 ? "Duplas campeãs" : "Dupla campeã"}</h3>
             {winningPairs.length ? winningPairs.map((pair) => <article className="natal-pair-player" key={pair.pairKey}>
               <div className="natal-pair-avatars">{pair.names.map((name, index) => <PlayerAvatar key={pair.playerIds[index]} name={name} photoUrl={pair.photoUrls[index]} mood="champion" />)}</div>
-              <div><h4>{pair.label}</h4><p><b>{pair.wins} vitórias</b><span> / {pair.games} partidas</span></p><small>O título de dupla mais vitoriosa</small></div>
-            </article>) : <p>Nenhuma dupla formada nesta temporada.</p>}
+              <div><h4>{pair.label}</h4><p><b>{pair.winRate.toLocaleString('pt-BR')}% de aproveitamento</b></p><p>{pair.wins} vitórias em {pair.games} partidas</p><small>Melhor aproveitamento entre as duplas classificadas</small></div>
+            </article>) : <p>Ainda não há dupla classificada nesta temporada.</p>}
           </div>
           <div className="natal-season-numbers" aria-label="A temporada em números">
             <div className="natal-total-games"><SeasonCount value={seasonGames.length} /><span>partidas<br />disputadas</span></div>

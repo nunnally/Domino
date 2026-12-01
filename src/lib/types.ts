@@ -57,6 +57,8 @@ export interface PairStat {
   wins: number
   losses: number
   winRate: number
+  minimumGames: number
+  isQualified: boolean
   maxWinStreak: number
   maxLossStreak: number
   sampleSize: 'small' | 'established'

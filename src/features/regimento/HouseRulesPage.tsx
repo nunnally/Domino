@@ -87,6 +87,11 @@ const rankingRules = [
     title: 'Multiplicador de volume',
     text: 'Com R igual à média dos participantes mais ativos, o multiplicador é M = 1 + 0,25 × mínimo(J ÷ R, 1). Quando o score base supera 50, o score final é 50 + (score base − 50) × M, limitado a 100 e arredondado para uma casa decimal. Para scores de até 50, o valor base permanece igual.',
   },
+  {
+    number: '04',
+    title: 'Ranking de duplas',
+    text: `As duplas classificadas são ordenadas pelo percentual de vitórias, com desempate pela quantidade de partidas e depois pelo nome. A média R é calculada com as quatro duplas mais ativas, e o mínimo é máximo(${RANKING_MINIMUM_GAMES}, teto(0,60 × R − ${RANKING_ACTIVITY_OFFSET.toLocaleString('pt-BR')} × √R)). Abaixo do mínimo, a dupla aparece como provisória, sem posição oficial e fora dos destaques de melhor dupla e lanterna.`,
+  },
 ]
 
 const precedents = [

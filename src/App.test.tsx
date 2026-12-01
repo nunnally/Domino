@@ -19,7 +19,7 @@ describe("dashboard", () => {
       }),
     ).toBeInTheDocument();
 
-    expect(screen.getAllByText(/4 vitórias/i).length).toBeGreaterThan(0);
+    expect(screen.getByText('Ainda não há dupla classificada neste período.')).toBeInTheDocument();
     expect(screen.getByText('Destaque provisório')).toBeInTheDocument();
     expect(screen.queryByLabelText('Líder')).not.toBeInTheDocument();
 

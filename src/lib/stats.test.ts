@@ -270,13 +270,47 @@ it('leva a frase opcional do jogador para o ranking', () => {
       maxWinStreak,
       maxLossStreak,
     }))).toEqual([
-      { label: 'César & Vinícius', games: 5, wins: 4, losses: 1, winRate: 80, sampleSize: 'established', maxWinStreak: 4, maxLossStreak: 1 },
-      { label: 'Gustavo & Machilas', games: 6, wins: 3, losses: 3, winRate: 50, sampleSize: 'established', maxWinStreak: 2, maxLossStreak: 2 },
       { label: 'César & Joice', games: 1, wins: 1, losses: 0, winRate: 100, sampleSize: 'small', maxWinStreak: 1, maxLossStreak: 0 },
       { label: 'Joice & Vinícius', games: 1, wins: 1, losses: 0, winRate: 100, sampleSize: 'small', maxWinStreak: 1, maxLossStreak: 0 },
-      { label: 'David & Emanoel', games: 4, wins: 0, losses: 4, winRate: 0, sampleSize: 'established', maxWinStreak: 0, maxLossStreak: 4 },
+      { label: 'César & Vinícius', games: 5, wins: 4, losses: 1, winRate: 80, sampleSize: 'small', maxWinStreak: 4, maxLossStreak: 1 },
+      { label: 'Gustavo & Machilas', games: 6, wins: 3, losses: 3, winRate: 50, sampleSize: 'small', maxWinStreak: 2, maxLossStreak: 2 },
+      { label: 'David & Emanoel', games: 4, wins: 0, losses: 4, winRate: 0, sampleSize: 'small', maxWinStreak: 0, maxLossStreak: 4 },
       { label: 'Emanoel & Vinícius', games: 1, wins: 0, losses: 1, winRate: 0, sampleSize: 'small', maxWinStreak: 0, maxLossStreak: 1 },
     ])
+  })
+
+  it('prioriza o aproveitamento das duplas classificadas e não promove 100% em dois jogos', () => {
+    const series = (team: [string, string], other: [string, string], wins: number, games: number) =>
+      Array.from({ length: games }, (_, i) => ({
+        ...seedGames[0], id: `${team.join('-')}-${i}`,
+        winnerIds: i < wins ? team : other,
+        loserIds: i < wins ? other : team,
+      }))
+    const games = [
+      ...series(['cesar', 'vinicius'], ['david', 'emanoel'], 200, 600),
+      ...series(['gustavo', 'machilas'], ['joice', 'vinicius'], 240, 300),
+      ...series(['cesar', 'joice'], ['david', 'vinicius'], 2, 2),
+    ]
+    const stats = getPairStats(seedPlayers, games)
+    expect(stats[0]).toMatchObject({ label: 'Gustavo & Machilas', winRate: 80, isQualified: true, minimumGames: 243 })
+    expect(stats.find(p => p.label === 'César & Joice')).toMatchObject({ games: 2, winRate: 100, isQualified: false })
+    expect(stats.findIndex(p => p.label === 'César & Vinícius')).toBeLessThan(stats.findIndex(p => p.label === 'César & Joice'))
+  })
+
+  it('desempata aproveitamento igual pela quantidade de jogos e mantém períodos vazios vazios', () => {
+    const games = Array.from({ length: 12 }, (_, i) => ({
+      ...seedGames[0], id: `tie-${i}`,
+      winnerIds: ['cesar', 'vinicius'] as [string, string],
+      loserIds: ['david', 'emanoel'] as [string, string],
+    })).concat(Array.from({ length: 10 }, (_, i) => ({
+      ...seedGames[0], id: `tie-other-${i}`,
+      winnerIds: ['gustavo', 'machilas'] as [string, string],
+      loserIds: ['david', 'joice'] as [string, string],
+    })))
+    const rows = getPairStats(seedPlayers, games)
+    expect(rows[0]).toMatchObject({ label: 'César & Vinícius', games: 12, isQualified: true })
+    expect(rows[1]).toMatchObject({ label: 'Gustavo & Machilas', games: 10, isQualified: true })
+    expect(getPairStats(seedPlayers, [])).toEqual([])
   })
 
   it('agrega o placar entre duas duplas', () => {

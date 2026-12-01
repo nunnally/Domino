@@ -350,6 +350,8 @@ export function getPairStats(players: Player[], games: Game[]): PairStat[] {
       wins: 0,
       losses: 0,
       winRate: 0,
+      minimumGames: 0,
+      isQualified: false,
       maxWinStreak: 0,
       maxLossStreak: 0,
       sampleSize: 'small' as const,
@@ -372,17 +374,20 @@ export function getPairStats(players: Player[], games: Game[]): PairStat[] {
     addResult(game.loserIds, false)
   }
 
+  const minimumGames = minimumGamesForRanking(referenceGames([...stats.values()].map(stat => stat.games)))
+
   return [...stats.values()]
     .map((stat) => ({
       ...stat,
       winRate: percentage(stat.wins, stat.games),
-      sampleSize: stat.games >= 3 ? 'established' as const : 'small' as const,
+      minimumGames,
+      isQualified: stat.games >= minimumGames,
+      sampleSize: stat.games >= minimumGames ? 'established' as const : 'small' as const,
     }))
     .sort((a, b) =>
-      b.wins - a.wins
-      || b.winRate - a.winRate
-      || Number(b.sampleSize === 'established') - Number(a.sampleSize === 'established')
-      || a.losses - b.losses
+      Number(b.isQualified) - Number(a.isQualified)
+      || b.wins * a.games - a.wins * b.games
+      || b.games - a.games
       || a.label.localeCompare(b.label, 'pt-BR'),
     )
 }

@@ -88,7 +88,7 @@ export function Dashboard({
       )
     : [];
 
-  const bestPair = pairs[0];
+  const bestPair = pairs.find(pair => pair.isQualified);
   const mainRivalry = rivalries[0];
 
   return (
@@ -121,7 +121,7 @@ export function Dashboard({
         </div>
       </section>}
 
-      {!leader || !bestPair ? (
+      {!leader ? (
         <section
           className="empty-state panel"
           style={{
@@ -305,6 +305,7 @@ export function Dashboard({
                   <Medal size={16} /> Melhor dupla
                 </span>
 
+                {bestPair ? <>
                 <div className="pair-avatars">
                   {bestPair.names.map((name, index) => (
                     <PlayerAvatar
@@ -323,8 +324,8 @@ export function Dashboard({
                 </h3>
 
                 <p>
-                  <strong>{bestPair.wins} vitórias</strong> em {bestPair.games}{" "}
-                  jogos
+                  <strong>{bestPair.winRate.toLocaleString('pt-BR')}% de aproveitamento</strong><br />
+                  {bestPair.wins} vitórias em {bestPair.games} jogos
                 </p>
 
                 <DominoTile
@@ -332,6 +333,7 @@ export function Dashboard({
                   right={bestPair.losses % 7}
                   className="pair-domino"
                 />
+                </> : <p>Ainda não há dupla classificada neste período.</p>}
               </section>
 
              <LanternCard

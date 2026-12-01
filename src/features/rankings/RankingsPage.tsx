@@ -72,8 +72,8 @@ export function RankingsPage({ players, games }: RankingsPageProps) {
   );
 
   const worstEstablished = [...pairs]
-    .filter((pair) => pair.sampleSize === "established")
-    .sort((a, b) => a.winRate - b.winRate || b.losses - a.losses)[0];
+    .filter((pair) => pair.isQualified)
+    .sort((a, b) => a.wins * b.games - b.wins * a.games || b.games - a.games)[0];
 
   const individualWinLeaders = getStreakLeaders(individual, (row) => row.maxWinStreak, (row) => row.name)
   const individualLossLeaders = getStreakLeaders(individual, (row) => row.maxLossStreak, (row) => row.name)
@@ -221,7 +221,7 @@ export function RankingsPage({ players, games }: RankingsPageProps) {
             </div>
 
             {orderedPairs.map(({ pair, rankingIndex }) => {
-              const mood = getMoodForPosition(rankingIndex, pairs.length);
+              const mood = pair.isQualified ? getMoodForPosition(rankingIndex, pairs.filter(p => p.isQualified).length) : "serious";
 
               return (
                 <div
@@ -230,7 +230,7 @@ export function RankingsPage({ players, games }: RankingsPageProps) {
                   aria-label={`${pair.label}, ${pair.wins} vitórias, ${pair.losses} derrotas, ${pair.winRate}%`}
                   key={pair.pairKey}
                 >
-                  <strong>{String(rankingIndex + 1).padStart(2, "0")}</strong>
+                  <strong>{pair.isQualified ? String(rankingIndex + 1).padStart(2, "0") : "—"}</strong>
 
                   <span className="pair-ranking-name">
                     <span className="mini-pair-avatars">
@@ -250,8 +250,8 @@ export function RankingsPage({ players, games }: RankingsPageProps) {
                     <span>
                       <strong>{pair.label}</strong>
 
-                      {pair.sampleSize === "small" && (
-                        <small>Amostra pequena</small>
+                      {!pair.isQualified && (
+                        <small>Provisório · faltam {pair.minimumGames - pair.games} jogos</small>
                       )}
 
                       <span className="mobile-streaks">
@@ -274,7 +274,7 @@ export function RankingsPage({ players, games }: RankingsPageProps) {
 
                   <span className="loss">{pair.losses}</span>
 
-                  <strong className="rank-rate">{pair.winRate}%</strong>
+                  <strong className="rank-rate">{pair.winRate.toLocaleString('pt-BR')}%{!pair.isQualified && <sup className="score-marker" title="Ainda não atingiu o mínimo de jogos" aria-label="Ainda não atingiu o mínimo de jogos">*</sup>}</strong>
 
                   <span className="streak-cell desktop-streak win">
                     <Flame size={17} /> {pair.maxWinStreak}
