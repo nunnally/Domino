@@ -99,6 +99,7 @@ export interface PlayerRelationships {
   mostWinsWith: PlayerRelationship[]
   mostLossesWith: PlayerRelationship[]
   mostWinsAgainst: PlayerRelationship[]
+  mostLossesAgainst: PlayerRelationship[]
 }
 
 export interface PartnerImpactStat {

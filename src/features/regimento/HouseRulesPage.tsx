@@ -2,6 +2,7 @@ import { Gavel, Scale, ScrollText, ShieldCheck } from 'lucide-react'
 
 import { DominoTile } from '../../components/DominoTile'
 import { RANKING_ACTIVITY_OFFSET, RANKING_MINIMUM_GAMES } from '../../lib/stats'
+import { ActivityLog } from './ActivityLog'
 
 const ministersPhoto = `${import.meta.env.BASE_URL}assets/ministros-std.jpeg`
 
@@ -348,6 +349,7 @@ export function HouseRulesPage() {
           ))}
         </div>
       </section>
+      <ActivityLog />
     </section>
   )
 }

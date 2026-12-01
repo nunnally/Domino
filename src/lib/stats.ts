@@ -258,7 +258,7 @@ export function getPlayerRelationships(
 ): PlayerRelationships {
   const playersById = playerMap(players)
   if (!playersById.has(playerId)) {
-    return { mostWinsWith: [], mostLossesWith: [], mostWinsAgainst: [] }
+    return { mostWinsWith: [], mostLossesWith: [], mostWinsAgainst: [], mostLossesAgainst: [] }
   }
 
   const withMap = new Map<string, { games: number; wins: number; losses: number }>()
@@ -294,6 +294,7 @@ export function getPlayerRelationships(
     mostWinsWith: topRelations(withRelations, 'wins'),
     mostLossesWith: topRelations(withRelations, 'losses'),
     mostWinsAgainst: topRelations(againstRelations, 'wins'),
+    mostLossesAgainst: topRelations(againstRelations, 'losses'),
   }
 }
 
