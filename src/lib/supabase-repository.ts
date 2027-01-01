@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js'
 
 import type { DominoRepository } from './repository'
+import { resolvePlayerPhotoUrl } from './player-photos'
 import { playerDisplayName } from './types'
 import type { Game, Player } from './types'
 
@@ -30,7 +31,7 @@ interface GameRow {
 const toPlayer = (row: PlayerRow): Player => ({
   id: row.id,
   name: playerDisplayName(row),
-  photoUrl: row.photo_url,
+  photoUrl: resolvePlayerPhotoUrl(row.id, row.photo_url),
   ...(row.catchphrase === null ? {} : { catchphrase: row.catchphrase }),
   active: row.active,
   createdAt: row.created_at,

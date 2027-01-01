@@ -14,6 +14,7 @@ import { PlayersPage } from "./features/players/PlayersPage";
 import { PlayerComparePage } from "./features/players/PlayerComparePage";
 import { PlayerProfilePage } from "./features/players/PlayerProfilePage";
 import { HouseRulesPage } from "./features/regimento/HouseRulesPage";
+import { NewYearWelcome } from "./features/new-year/NewYearWelcome";
 
 import { createRepository, type DominoRepository } from "./lib/repository";
 
@@ -235,6 +236,7 @@ const updatePlayer = async (
 
   return (
     <AppShell activePage={page} onNavigate={navigate} theme={page === "natal" ? "christmas" : undefined}>
+      <NewYearWelcome />
       {loading && (
         <div className="page-wrap loading-grid" aria-label="Carregando ranking">
           <span />

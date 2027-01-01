@@ -1,4 +1,5 @@
 import { seedGames, seedPlayers } from './seed'
+import { resolvePlayerPhotoUrl } from './player-photos'
 import type { DominoRepository } from './repository'
 import { isGuestPlayer, playerDisplayName } from './types'
 import type { Game, Player } from './types'
@@ -27,6 +28,11 @@ export function createLocalRepository(storage: StorageLike): DominoRepository {
     const players = read<Player[]>(PLAYERS_KEY, seedPlayers)
     let migrated = false
     let nextPlayers = players.map((player) => {
+      const photoUrl = resolvePlayerPhotoUrl(player.id, player.photoUrl)
+      if (photoUrl !== player.photoUrl) {
+        migrated = true
+        return { ...player, photoUrl }
+      }
       if (isGuestPlayer(player) && player.name !== 'Convidado') {
         migrated = true
         return { ...player, name: playerDisplayName(player) }

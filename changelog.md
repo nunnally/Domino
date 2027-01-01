@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-01
+
+- Adicionados fogos de artifício e a mensagem "Feliz 2027!" no primeiro acesso de cada navegador em 2027, com fechamento automático, opção de dispensar, armazenamento local e respeito à preferência por movimento reduzido.
+- Adicionado avatar de tigrinho para Vinícius, incluindo atualização dos cadastros locais anteriores e migração opcional para o Supabase, sem alterar partidas, rankings ou fotos novas personalizadas.
+
 ## 2026-12-01
 
 - Unificados os quadros de confrontos no perfil e aplicada a cor vermelha ao destaque de derrotas, também no celular.
