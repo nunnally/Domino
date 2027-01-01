@@ -2,6 +2,7 @@
 
 ## 2027-01-01
 
+- Intensificada a queima de fogos para sete segundos, com 32 lançamentos, explosões maiores, halos de luz e uma salva dourada no final; limite de partículas adaptado para celulares, dissipação suave e cache v3 para repetir a estreia.
 - Substituído o alerta de Ano Novo por uma queima de fogos em canvas transparente, com foguetes, explosões coloridas, rastros luminosos e final dourado; a página continua interativa durante toda a animação. Nova chave de cache para repetir a estreia uma vez em cada navegador, inclusive para quem viu a primeira versão.
 
 - Adicionados fogos de artifício e a mensagem "Feliz 2027!" no primeiro acesso de cada navegador em 2027, com fechamento automático, opção de dispensar, armazenamento local e respeito à preferência por movimento reduzido.

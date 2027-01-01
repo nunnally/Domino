@@ -4,15 +4,15 @@ import { NewYearWelcome, NEW_YEAR_STORAGE_KEY } from './NewYearWelcome'
 import { FIREWORKS_DURATION, startFireworks } from './fireworks'
 
 vi.mock('./fireworks', () => ({
-  FIREWORKS_DURATION: 6800,
+  FIREWORKS_DURATION: 7000,
   startFireworks: vi.fn((...args: [HTMLCanvasElement, () => void]) => {
-    const timer = window.setTimeout(args[1], 6800)
+    const timer = window.setTimeout(args[1], 7000)
     return () => window.clearTimeout(timer)
   }),
 }))
 
 describe('fogos de boas-vindas de 2027', () => {
-  const oldStorageKey = 'domino-zaaaap:new-year-2027-seen:v1'
+  const oldStorageKey = 'domino-zaaaap:new-year-2027-seen:v2'
 
   beforeEach(() => {
     vi.useFakeTimers()

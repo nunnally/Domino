@@ -3,7 +3,7 @@ import { startFireworks } from './fireworks'
 import './new-year.css'
 
 // A versão anterior não impede a exibição desta nova animação.
-export const NEW_YEAR_STORAGE_KEY = 'domino-zaaaap:new-year-2027-seen:v2'
+export const NEW_YEAR_STORAGE_KEY = 'domino-zaaaap:new-year-2027-seen:v3'
 
 function shouldShowWelcome() {
   if (new Date().getFullYear() !== 2027) return false
